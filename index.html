@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d6efd" />
+    <meta name="description" content="Sports Store - Gear up with the best sports equipment and apparel." />
+    <title>Sports Store - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./script.js"></script>
+  </head>
+  <body data-page="home">
+    <!-- Header / Navigation -->
+    <header class="site-header">
+      <div class="container nav-container">
+        <a class="brand" href="./index.html">SportsStore</a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <nav class="navbar" aria-label="Primary">
+          <ul class="nav-links" id="navLinks">
+            <li><a class="nav-link active" href="./index.html">Home</a></li>
+            <li class="nav-dropdown">
+              <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">Shop</button>
+              <ul class="dropdown-menu" role="menu">
+                <li><a role="menuitem" href="./shop.html?category=men">Men</a></li>
+                <li><a role="menuitem" href="./shop.html?category=women">Women</a></li>
+                <li><a role="menuitem" href="./shop.html?category=kids">Kids</a></li>
+              </ul>
+            </li>
+            <li><a class="nav-link" href="./shop.html">Shop All</a></li>
+            <li><a class="nav-link" href="./about.html">About</a></li>
+            <li><a class="nav-link" href="./contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="cart-button" id="cartButton" aria-label="Open cart" aria-haspopup="dialog">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 4h-2l-1 2v2h2l3.6 7.59-1.35 2.44C7.89 19.37 8.48 20 9.24 20h9.26v-2H9.42l1.1-2h7.73c.75 0 1.41-.41 1.75-1.03L23 9H6.42l-.95-2H1V5h4l1.6 3.2L7 4z" fill="currentColor"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero" style="--hero-image: url('https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=2069&auto=format&fit=crop');">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <h1>Big Sports Sale – Up to 50% Off</h1>
+        <p>Gear up with top-quality apparel and equipment for every athlete.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./shop.html">Shop Now</a>
+          <a class="btn btn-outline" href="#featured">View Featured</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <main>
+      <section id="featured" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Featured Products</h2>
+            <p>Handpicked bestsellers and newest arrivals.</p>
+          </div>
+
+          <div class="product-grid" id="featuredProducts"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="footer-brand">SportsStore</div>
+        <div class="footer-links">
+          <a href="./about.html">About</a>
+          <a href="./shop.html">Shop</a>
+          <a href="./contact.html">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a aria-label="Facebook" href="https://facebook.com" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S1.86 6.48 1.86 12.07c0 4.9 3.58 8.97 8.26 9.86v-6.98H7.9v-2.88h2.22V9.41c0-2.2 1.31-3.41 3.33-3.41.97 0 1.98.17 1.98.17v2.18h-1.12c-1.1 0-1.44.68-1.44 1.37v1.65h2.45l-.39 2.88h-2.06v6.98c4.68-.89 8.26-4.96 8.26-9.86z"/></svg>
+          </a>
+          <a aria-label="Instagram" href="https://instagram.com" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3h10zm-5 3.5A5.5 5.5 0 1 0 17.5 13 5.5 5.5 0 0 0 12 7.5zm0 2A3.5 3.5 0 1 1 8.5 13 3.5 3.5 0 0 1 12 9.5zM18 6.2a1 1 0 1 0 1 1 1 1 0 0 0-1-1z"/></svg>
+          </a>
+          <a aria-label="Twitter" href="https://twitter.com" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.28 4.28 0 0 0 1.88-2.37c-.83.49-1.74.84-2.71 1.03A4.26 4.26 0 0 0 12.1 9c0 .33.04.66.11.97C8.28 9.78 5.11 8.06 3 5.47a4.26 4.26 0 0 0-.58 2.14c0 1.48.75 2.79 1.9 3.56-.7-.03-1.37-.22-1.95-.54v.06c0 2.07 1.47 3.8 3.42 4.19-.36.1-.73.15-1.12.15-.27 0-.54-.03-.8-.08.54 1.7 2.11 2.94 3.97 2.97A8.55 8.55 0 0 1 2 19.55 12.07 12.07 0 0 0 8.29 21c7.55 0 11.68-6.25 11.68-11.68l-.01-.53A8.35 8.35 0 0 0 22.46 6z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">© <span id="year"></span> SportsStore. All rights reserved.</div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+    <aside class="cart-sidebar" id="cartSidebar" aria-labelledby="cartTitle" role="dialog" aria-modal="true">
+      <div class="cart-header">
+        <h3 id="cartTitle">Your Cart</h3>
+        <button class="icon-button" id="closeCart" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total:</span>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+        <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+      </div>
+    </aside>
+  </body>
+  
+</html>
