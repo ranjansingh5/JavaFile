@@ -29,6 +29,17 @@ function getUrlParams() {
   try { return new URLSearchParams(location.search); } catch { return new URLSearchParams(''); }
 }
 
+function addImageFallbackHandlers(root=document) {
+  qsa('img', root).forEach(img => {
+    img.addEventListener('error', () => {
+      if (!img.dataset.fallbackApplied) {
+        img.src = './assets/images/placeholder.svg';
+        img.dataset.fallbackApplied = 'true';
+      }
+    }, { once: true });
+  });
+}
+
 // ---------- Cart State ----------
 let cart = [];
 
@@ -97,6 +108,7 @@ function renderCart() {
   const totalEl = qs('#cartTotal');
   if (totalEl) totalEl.textContent = formatCurrency(getCartTotal());
   updateCartCountBadge();
+  addImageFallbackHandlers(container);
 }
 
 function addToCart(productId) {
@@ -156,6 +168,7 @@ function renderFeaturedProducts() {
   if (!container) return;
   const featured = PRODUCTS.slice(0, 6);
   container.innerHTML = featured.map(productCardTemplate).join('');
+  addImageFallbackHandlers(container);
 }
 
 function renderShopProducts() {
@@ -181,6 +194,7 @@ function renderShopProducts() {
   if (sortValue === 'price-desc') filtered.sort((a, b) => b.price - a.price);
 
   grid.innerHTML = filtered.map(productCardTemplate).join('');
+  addImageFallbackHandlers(grid);
 }
 
 // ---------- Navigation ----------
@@ -351,5 +365,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initPage();
   initYear();
   document.body.classList.add('page-ready');
+  addImageFallbackHandlers(document);
 });
 
